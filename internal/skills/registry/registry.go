@@ -31,7 +31,8 @@ const (
 
 	DefaultAgentID = "github-copilot"
 
-	claudeConfigDirEnv = "CLAUDE_CONFIG_DIR"
+	claudeConfigDirEnv  = "CLAUDE_CONFIG_DIR"
+	piCodingAgentDirEnv = "PI_CODING_AGENT_DIR"
 
 	sharedProjectSkillsDir = ".agents/skills"
 )
@@ -418,6 +419,11 @@ func (h *AgentHost) InstallDir(scope Scope, gitRoot, homeDir string) (string, er
 		if h.ID == "claude-code" {
 			if configDir := os.Getenv(claudeConfigDirEnv); configDir != "" {
 				return filepath.Join(configDir, "skills"), nil
+			}
+		}
+		if h.ID == "pi" {
+			if agentDir := os.Getenv(piCodingAgentDirEnv); agentDir != "" {
+				return filepath.Join(agentDir, "skills"), nil
 			}
 		}
 		if homeDir == "" {

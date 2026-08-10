@@ -271,6 +271,8 @@ func TestPromptForSkillOrigin(t *testing.T) {
 }
 
 func TestScanAllAgentsDeduplicatesSharedProjectDirs(t *testing.T) {
+	t.Setenv("PI_CODING_AGENT_DIR", "")
+
 	repoDir := t.TempDir()
 	homeDir := t.TempDir()
 

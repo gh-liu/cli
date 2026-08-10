@@ -44,6 +44,7 @@ func TestFindByID(t *testing.T) {
 
 func TestInstallDir(t *testing.T) {
 	t.Setenv(claudeConfigDirEnv, "")
+	t.Setenv(piCodingAgentDirEnv, "")
 
 	tests := []struct {
 		name    string
@@ -97,6 +98,25 @@ func TestInstallDir(t *testing.T) {
 			gitRoot: "/tmp/monalisa-repo",
 			homeDir: "/home/monalisa",
 			wantDir: filepath.Join("/home", "monalisa", ".config", "claude", "skills"),
+		},
+		{
+			name:    "pi user scope",
+			hostID:  "pi",
+			scope:   ScopeUser,
+			gitRoot: "/tmp/monalisa-repo",
+			homeDir: "/home/monalisa",
+			wantDir: filepath.Join("/home/monalisa", ".pi", "agent", "skills"),
+		},
+		{
+			name: "pi user scope, respect env var",
+			setup: func(t *testing.T) {
+				t.Setenv("PI_CODING_AGENT_DIR", filepath.Join("/home", "monalisa", ".config", "pi", "agent"))
+			},
+			hostID:  "pi",
+			scope:   ScopeUser,
+			gitRoot: "/tmp/monalisa-repo",
+			homeDir: "/home/monalisa",
+			wantDir: filepath.Join("/home", "monalisa", ".config", "pi", "agent", "skills"),
 		},
 		{
 			name:    "cursor project scope",
